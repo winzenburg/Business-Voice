@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Lato:wght@300;400;700&family=Roboto+Mono:wght@400;500&display=swap');
+@import './tokens.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Intercom Assistant Animations */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slideUp {
+  animation: slideUp 0.3s ease-out;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Lato', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: var(--ds-font-line-normal);
+  color: var(--ds-color-text-primary);
+  background-color: var(--ds-color-bg-canvas);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+}
+
+button {
+  font-family: inherit;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Responsive Grid Classes */
+.responsive-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.responsive-metrics {
+  @apply grid gap-6;
+  grid-template-columns: repeat(auto-fit, minmax(15.625rem, 1fr));
+}
+
+.responsive-analytics {
+  @apply grid gap-6;
+  grid-template-columns: repeat(auto-fit, minmax(18.75rem, 1fr));
+}
+
+/* Mobile Responsive */
+@media (max-width: 48rem) {
+  .responsive-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .responsive-metrics {
+    grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
+    @apply gap-4;
+  }
+  
+  .responsive-analytics {
+    @apply grid-cols-1 gap-4;
+  }
+  
+  /* Mobile header adjustments */
+  .mobile-header {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem !important;
+  }
+  
+  .mobile-nav {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* High contrast support */
+@media (prefers-contrast: high) {
+  button {
+    border: 2px solid currentColor;
+  }
+}
+
+/* Focus indicators - Following design system accessibility rules */
+*:focus {
+  outline: 2px solid var(--ds-color-intent-primary);
+  outline-offset: 2px;
+}
+
+*:focus:not(:focus-visible) {
+  outline: none;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--ds-color-intent-primary);
+  outline-offset: 2px;
+}
+
+/* Skip link for screen readers */
+.skip-link {
+  @apply absolute -top-10 left-1.5 bg-blue-600 text-white px-2 py-2 no-underline rounded;
+}
+
+.skip-link:focus {
+  @apply top-1.5;
+}
